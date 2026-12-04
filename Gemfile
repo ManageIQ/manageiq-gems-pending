@@ -9,12 +9,12 @@ require File.join(Bundler::Plugin.index.load_paths("bundler-inject")[0], "bundle
 minimum_version =
   case ENV['TEST_RAILS_VERSION']
   when "8.0"
-    "~>8.0.5"
+    ["~>8.0.5", ">=8.0.5.2"]
   else
-    "~>8.1.4"
+    ["~>8.1.4", ">=8.1.4.1"]
   end
 
-gem "activesupport", minimum_version
+gem "activesupport", *minimum_version
 
 # security fixes for indirect dependencies
 gem "concurrent-ruby", ">=1.3.7"  # CVE-2026-54904 https://github.com/ruby-concurrency/concurrent-ruby/security/advisories/GHSA-h8w8-99g7-qmvj
